@@ -100,8 +100,9 @@
   function openInvite() {
     if (opened) return; opened = true;
     playMusic();                                   // cần chạm của người dùng để phát nhạc
-    cover.classList.add("opening");                // niêm vỡ → nắp mở → thiệp trượt lên
-    const wait = reduceMotion ? 0 : 1900;
+    cover.classList.add("opening");                // niêm vỡ → nắp mở → ảnh cưới được rút ra
+    setTimeout(() => cover.classList.add("flap-back"), reduceMotion ? 0 : 900);  // nắp lật qua nửa → nằm sau ảnh
+    const wait = reduceMotion ? 0 : 2900;
     setTimeout(() => {
       cover.classList.add("opened");               // phong bì phóng nhẹ & tan dần
       document.body.classList.remove("locked");
@@ -283,6 +284,7 @@
      Android & máy tính: mở màn hình thêm sự kiện của Google Calendar. */
   const EVENTS = [
     { uid: "an-hoi", title: "Lễ Ăn Hỏi Đại Nghĩa & Ngọc Ánh", start: "20261213T073000Z", end: "20261213T093000Z", loc: "Tư gia nhà gái, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" },
+    { uid: "com-than-mat", title: "Bữa cơm thân mật — Đại Nghĩa & Ngọc Ánh", start: "20261213T100000Z", end: "20261213T130000Z", loc: "Tư gia nhà trai, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" },
     { uid: "thanh-hon", title: "Lễ Thành Hôn Đại Nghĩa & Ngọc Ánh", start: "20261214T020000Z", end: "20261214T033000Z", loc: "Tư gia nhà trai, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" },
     { uid: "tiec-nha-trai", title: "Tiệc cưới nhà trai — Đại Nghĩa & Ngọc Ánh", start: "20261214T033000Z", end: "20261214T070000Z", loc: "Tư gia nhà trai, Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình" }
   ];
@@ -307,10 +309,10 @@
       document.body.appendChild(a); a.click(); a.remove();
       return;
     }
-    const main = EVENTS[1];
+    const main = EVENTS.find((e) => e.uid === "thanh-hon");
     const p = new URLSearchParams({
       action: "TEMPLATE", text: main.title, dates: main.start + "/" + main.end,
-      details: "Lễ Ăn Hỏi 14:30 · Chủ Nhật 13/12/2026 (tư gia nhà gái)\nLễ Thành Hôn 09:00 · Thứ Hai 14/12/2026 (tư gia nhà trai)\nTiệc cưới nhà trai: đón khách 10:30, khai tiệc 11:00 · Thứ Hai 14/12/2026",
+      details: "Lễ Ăn Hỏi 14:30 · Chủ Nhật 13/12/2026 (tư gia nhà gái)\nBữa cơm thân mật: đón khách 17:00 · Chủ Nhật 13/12/2026 (tư gia nhà trai)\nLễ Thành Hôn 09:00 · Thứ Hai 14/12/2026 (tư gia nhà trai)\nTiệc cưới nhà trai: đón khách 10:30, khai tiệc 11:00 · Thứ Hai 14/12/2026",
       location: main.loc, ctz: "Asia/Ho_Chi_Minh"
     });
     window.open("https://calendar.google.com/calendar/render?" + p.toString(), "_blank", "noopener");

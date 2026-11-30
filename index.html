@@ -157,18 +157,19 @@
     <div class="cover-hearts" id="coverHearts" aria-hidden="true"></div>
 
     <div class="cv-stage">
-      <p class="cv-kicker">Trân trọng kính mời</p>
-      <h1 class="cv-names"><span>Đại Nghĩa</span><em>&amp;</em><span>Ngọc Ánh</span></h1>
-      <p class="cv-date">14 · 12 · 2026</p>
+      <div class="cv-head">
+        <p class="cv-kicker">Trân trọng kính mời</p>
+        <h1 class="cv-names"><span>Đại Nghĩa</span><em>&amp;</em><span>Ngọc Ánh</span></h1>
+        <p class="cv-date">14 · 12 · 2026</p>
+      </div>
 
       <div class="cv-env" id="cvEnv">
         <svg class="cv-bq l"><use href="#bouquet"/></svg>
         <svg class="cv-bq r"><use href="#bouquet"/></svg>
         <div class="cv-env-back"></div>
         <div class="cv-card">
-          <svg class="cv-card-fl"><use href="#flourish"/></svg>
-          <p class="cv-card-k">Thiệp mời cưới</p>
-          <p class="cv-card-n">Đại Nghĩa<br/><em>&amp;</em><br/>Ngọc Ánh</p>
+          <img src="https://lh3.googleusercontent.com/d/1S1MLnDk4vMfc9NWgtmCKIhEZPTafywKa=w900" alt="" />
+          <p class="cv-card-cap">Đại Nghĩa <em>&amp;</em> Ngọc Ánh</p>
         </div>
         <div class="cv-env-front">
           <svg class="cv-lat tl"><use href="#lattice"/></svg>
@@ -196,7 +197,7 @@
       <div class="envelope-hero reveal zoom">
         <div class="eh-back"></div>
         <figure class="eh-photo">
-          <img src="https://lh3.googleusercontent.com/d/1dAGhWn5X2qVCQgCx-TWsaQGh8M8jeUqC=w1000" alt="Đại Nghĩa &amp; Ngọc Ánh" />
+          <img src="https://lh3.googleusercontent.com/d/1cCoLEyNhB1VIZTKbPaOfGdxP_uWwYgQA=w1000" alt="Đại Nghĩa &amp; Ngọc Ánh" />
         </figure>
         <div class="eh-front"></div>
         <svg class="eh-flower"><use href="#bouquet"/></svg>
@@ -277,13 +278,29 @@
         <svg class="card-lat tl"><use href="#lattice"/></svg><svg class="card-lat tr2"><use href="#lattice"/></svg>
         <svg class="card-lat bl"><use href="#lattice"/></svg><svg class="card-lat br"><use href="#lattice"/></svg>
         <h3 class="card-title">Thông tin tiệc cưới</h3>
-        <p class="party-lead reveal">Tiệc cưới sẽ diễn ra:</p>
-        <div class="cer-row reveal"><span>Thứ Hai</span><i></i><span>11:00</span></div>
-        <div class="cer-date reveal"><b>14</b><i></i><span>Tháng 12<br/>2026</span></div>
-        <p class="cer-lunar reveal">(Tức 06 tháng 11 năm Bính Ngọ)</p>
-        <div class="party-times stagger">
-          <div class="reveal"><span>Đón khách</span><b>10:30</b></div>
-          <div class="reveal"><span>Khai tiệc</span><b>11:00</b></div>
+        <p class="party-place reveal">Tại tư gia nhà trai</p>
+
+        <div class="party-block reveal">
+          <p class="pb-no">01</p>
+          <p class="pb-title">Bữa cơm thân mật</p>
+          <div class="cer-row"><span>Chủ Nhật</span><i></i><span>17:00</span></div>
+          <div class="cer-date"><b>13</b><i></i><span>Tháng 12<br/>2026</span></div>
+          <p class="cer-lunar">(Tức 05 tháng 11 năm Bính Ngọ)</p>
+          <div class="party-times one"><div><span>Đón khách</span><b>17:00</b></div></div>
+        </div>
+
+        <div class="pb-sep reveal" aria-hidden="true"><span></span><svg><use href="#heart"/></svg><span></span></div>
+
+        <div class="party-block reveal">
+          <p class="pb-no">02</p>
+          <p class="pb-title">Tiệc cưới</p>
+          <div class="cer-row"><span>Thứ Hai</span><i></i><span>11:00</span></div>
+          <div class="cer-date"><b>14</b><i></i><span>Tháng 12<br/>2026</span></div>
+          <p class="cer-lunar">(Tức 06 tháng 11 năm Bính Ngọ)</p>
+          <div class="party-times">
+            <div><span>Đón khách</span><b>10:30</b></div>
+            <div><span>Khai tiệc</span><b>11:00</b></div>
+          </div>
         </div>
 
         <h4 class="cd-title reveal">Cùng đếm ngược</h4>
@@ -298,7 +315,7 @@
         <div class="calendar reveal">
           <p class="cal-head">Tháng 12 / 2026</p>
           <div class="cal-grid" id="calGrid"></div>
-          <p class="cal-foot"><svg><use href="#heart"/></svg> 13 · Lễ ăn hỏi &nbsp; <svg><use href="#heart"/></svg> 14 · Lễ thành hôn</p>
+          <p class="cal-foot"><svg><use href="#heart"/></svg> 13 · Ăn hỏi &amp; cơm thân mật &nbsp; <svg><use href="#heart"/></svg> 14 · Lễ thành hôn</p>
         </div>
         <button class="link-btn" id="addCalBtn">Thêm vào lịch</button>
         <div><button class="btn-cream" id="rsvpBtn">Xác nhận tham dự</button></div>
@@ -333,13 +350,18 @@
           <div class="day-badge"><small>Ngày</small><b>13</b><span>Tháng 12</span></div>
           <div class="day-info">
             <p class="day-name">Chủ Nhật</p>
-            <p class="day-sub">Tức 05/11 năm Bính Ngọ · Tại tư gia nhà gái</p>
+            <p class="day-sub">Tức 05/11 năm Bính Ngọ</p>
           </div>
           <ol class="day-list stagger">
             <li class="reveal">
               <span class="dl-time">14:30</span>
               <span class="dl-ic"><svg><use href="#i-tray"/></svg></span>
-              <span class="dl-txt"><b>Lễ Ăn Hỏi</b><small>Nhà trai mang sính lễ sang nhà gái</small></span>
+              <span class="dl-txt"><b>Lễ Ăn Hỏi</b><small>Nhà trai mang sính lễ sang tư gia nhà gái</small></span>
+            </li>
+            <li class="reveal">
+              <span class="dl-time">17:00</span>
+              <span class="dl-ic"><svg><use href="#i-welcome"/></svg></span>
+              <span class="dl-txt"><b>Bữa cơm thân mật</b><small>Đón khách tại tư gia nhà trai</small></span>
             </li>
           </ol>
         </div>

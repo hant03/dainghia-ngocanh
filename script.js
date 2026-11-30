@@ -82,18 +82,36 @@
 
   /* ---------- Mở thiệp ---------- */
   const cover = $("#cover");
-  $("#openBtn").addEventListener("click", () => {
-    cover.classList.add("opened");
-    document.body.classList.remove("locked");
-    window.scrollTo(0, 0);
-    playMusic();
+  /* sao lấp lánh trên nền bìa */
+  (function sparkles() {
+    const box = $("#cvSparkles");
+    if (!box || reduceMotion) return;
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const sz = 6 + Math.random() * 14;
+      s.setAttribute("viewBox", "0 0 24 24");
+      s.innerHTML = '<use href="#sparkle"/>';
+      s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${sz}px;height:${sz}px;animation-delay:${(-Math.random() * 4).toFixed(2)}s;animation-duration:${(3 + Math.random() * 3).toFixed(2)}s`;
+      box.appendChild(s);
+    }
+  })();
+
+  let opened = false;
+  function openInvite() {
+    if (opened) return; opened = true;
+    playMusic();                                   // cần chạm của người dùng để phát nhạc
+    cover.classList.add("opening");                // niêm vỡ → nắp mở → thiệp trượt lên
+    const wait = reduceMotion ? 0 : 1900;
     setTimeout(() => {
-      document.body.classList.add("ready");
-      startPetals();
-      observeReveals();
-    }, 450);
-    setTimeout(() => cover.remove(), 1600);
-  });
+      cover.classList.add("opened");               // phong bì phóng nhẹ & tan dần
+      document.body.classList.remove("locked");
+      window.scrollTo(0, 0);
+      setTimeout(() => { document.body.classList.add("ready"); startPetals(); observeReveals(); }, 350);
+      setTimeout(() => cover.remove(), 1700);
+    }, wait);
+  }
+  $("#openBtn").addEventListener("click", (e) => { e.stopPropagation(); openInvite(); });
+  $("#cvEnv").addEventListener("click", openInvite);
 
   /* ---------- Cánh hoa rơi (ít, chậm) ---------- */
   function startPetals() {
@@ -134,22 +152,40 @@
     els.forEach((el) => io.observe(el));
   }
   // nhóm phần tử cạnh nhau xuất hiện so le nhẹ
-  $$(".envelopes .envelope, .timeline li").forEach((el, i) => {
-    el.style.transitionDelay = (i % 2) * 0.15 + "s";
-  });
+  $$(".stagger").forEach((g) => $$(":scope > .reveal", g).forEach((el, i) => el.style.setProperty("--d", (i * 0.14).toFixed(2) + "s")));
+  $$(".packet").forEach((el, i) => el.style.setProperty("--d", (i * 0.2) + "s"));
+
+  /* ---------- Parallax nhẹ cho các cụm hoa ---------- */
+  (function parallax() {
+    const items = $$(".px");
+    if (!items.length || reduceMotion) return;
+    let ticking = false;
+    function update() {
+      const vh = window.innerHeight;
+      items.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        const k = parseFloat(el.dataset.px || "0.08");
+        const off = (r.top + r.height / 2 - vh / 2) * -k;
+        el.style.setProperty("--py", off.toFixed(1) + "px");
+      });
+      ticking = false;
+    }
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
 
   /* ---------- Album (10 ảnh) ---------- */
   const PHOTOS = [
-    ["album-1587.jpg", "1R20CbcGwPK2E_Kf4hPylGoetmdFOgKfW"],
-    ["album-1431.jpg", "1hnjWDEtUyqDbxhWhHlsrBVC7ZhD_9a9w"],
-    ["album-1475.jpg", "16DFEWCJPZX_tlm1ZTR15-b3x6OPZbTBE"],
-    ["album-1507.jpg", "17YYF_DZ5hA19k_kvEwBVks0n84tODVhk", "landscape"],
-    ["album-1483.jpg", "1s_xdMymqIlyQkBO3N9Yq8Kh-LqpHHtYc"],
-    ["album-1529.jpg", "1MVsERqv85dEn6HCnGvigG5D9luH0Eapn"],
-    ["album-1693.jpg", "10cWhaAhxL8kyRkSDslOaMedJUO_Rme-Z"],
-    ["album-1758.jpg", "1782Uigs3rpXD_sOC7ELOilgdy1ZmLPeY", "landscape"],
-    ["album-1402.jpg", "1XHRPC4zS39Qt5GhLUSMnj8NKGOh9Hhox"],
-    ["album-1320.jpg", "1patYZoZSBJ2eXtQrhmLlzBaHyJI10Di0"]
+    ["1587", "1R20CbcGwPK2E_Kf4hPylGoetmdFOgKfW"],
+    ["1544", "1LeiQCIVpaR-rj5b2kN8z3bnwWijsWC2c"],
+    ["1505", "1sat3Sw9mXUW5zISozi77cj4ZV4Xn2B3L", "landscape"],
+    ["1431", "1hnjWDEtUyqDbxhWhHlsrBVC7ZhD_9a9w"],
+    ["1529", "1MVsERqv85dEn6HCnGvigG5D9luH0Eapn"],
+    ["1180", "1cCoLEyNhB1VIZTKbPaOfGdxP_uWwYgQA"],
+    ["1052", "1k1tHlnwBwzr-E60_VCGsnv-zoeSjBIAp"],
+    ["1280", "1-hA34uLGIJdmaFlawaYZCDx8GA9AvDIu", "landscape"],
+    ["1320", "1patYZoZSBJ2eXtQrhmLlzBaHyJI10Di0"],
+    ["1475", "16DFEWCJPZX_tlm1ZTR15-b3x6OPZbTBE"]
   ];
   const track = $("#track");
   PHOTOS.forEach(([file, id, kind], i) => {
@@ -295,19 +331,19 @@
   function closeModal(m) { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
   $$(".modal").forEach((m) => $$("[data-close]", m).forEach((el) => el.addEventListener("click", () => {
     closeModal(m);
-    if (m.id === "giftModal") $$(".envelope.opening").forEach((e) => e.classList.remove("opening"));
+    if (m.id === "giftModal") $$(".packet.opening").forEach((e) => e.classList.remove("opening"));
   })));
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     $$(".modal.open").forEach(closeModal);
-    $$(".envelope.opening").forEach((x) => x.classList.remove("opening"));
+    $$(".packet.opening").forEach((x) => x.classList.remove("opening"));
     lb.classList.remove("open");
   });
 
   /* ---------- Hộp quà: mở phong bì ---------- */
   const giftModal = $("#giftModal");
   let giftAcc = "";
-  $$(".envelope").forEach((env) => env.addEventListener("click", () => {
+  $$(".packet").forEach((env) => env.addEventListener("click", () => {
     const g = (CFG.gifts || {})[env.dataset.gift];
     if (!g) return;
     env.classList.add("opening");
@@ -320,7 +356,7 @@
     $("#giftHolderRow").style.display = g.holder ? "" : "none";
     $("#giftDl").href = `https://img.vietqr.io/image/${g.bankCode}-${g.account}-print.png${qs}`;
     giftAcc = g.account;
-    setTimeout(() => openModal(giftModal), reduceMotion ? 0 : 650);
+    setTimeout(() => openModal(giftModal), reduceMotion ? 0 : 950);
   }));
   $("#giftCopy").addEventListener("click", () => copyText(giftAcc));
   $("#giftCopy2").addEventListener("click", () => copyText(giftAcc));

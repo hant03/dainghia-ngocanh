@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Be+Vietnam+Pro:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&amp;text=%E5%9B%8D&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script>function fb(img){ img.onerror = null; if (img.dataset.cdn) img.src = img.dataset.cdn; }</script>
 </head>
@@ -127,30 +128,70 @@
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20 15 9M14 4v3M18.5 5.5l-2 2M20 10h-3M12.5 7.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="flourish" viewBox="0 0 120 16"><path d="M0 8h46M74 8h46" stroke="currentColor" stroke-width=".8"/><path d="M60 2c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6Z" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="60" cy="8" r="1.6" fill="currentColor"/></symbol>
+    <!-- thêm: góc hoa văn kiểu khung cửa sổ, ngôi sao lấp lánh, icon lịch trình, vòng hoa -->
+    <symbol id="lattice" viewBox="0 0 40 40">
+      <path d="M2 38V2h36M8 38V8h30M2 14h6M14 2v6M14 14h10v10H14zM8 24h6M24 8v6M20 14v-6M14 20H8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12C7.2 10.6 11.1 6.6 12 0Z"/></symbol>
+    <symbol id="i-tray" viewBox="0 0 32 32"><path d="M4 20h24l-2 5H6l-2-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20c0-4 3-7 7-7s7 3 7 7M16 13v-3M13 10h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-rings2" viewBox="0 0 32 32"><circle cx="12" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l2-3 2 3" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-welcome" viewBox="0 0 32 32"><path d="M6 27V11l10-6 10 6v16M12 27v-8h8v8M3 27h26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cheers" viewBox="0 0 32 32"><path d="M8 5h7l-1 8a3.5 3.5 0 0 1-5 0L8 5ZM17 5h7l-1 8a3.5 3.5 0 0 1-5 0L17 5ZM11.5 16v9M20.5 16v9M8 25h7M17 25h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="garland" viewBox="0 0 360 70">
+      <path d="M10 40 C 90 10 140 60 180 34 C 220 60 270 10 350 40" fill="none" stroke="#8a8660" stroke-width="1.3"/>
+      <use href="#sprig" x="36" y="6" width="60" height="60"/>
+      <g transform="translate(360 0) scale(-1 1)"><use href="#sprig" x="36" y="6" width="60" height="60"/></g>
+      <use href="#berries" x="92" y="10" width="40" height="46"/>
+      <g transform="translate(360 0) scale(-1 1)"><use href="#berries" x="92" y="10" width="40" height="46"/></g>
+      <use href="#rose" x="116" y="18" width="42" height="42"/>
+      <use href="#rose" x="202" y="18" width="42" height="42"/>
+      <use href="#peony" x="144" y="0" width="72" height="72"/>
+    </symbol>
   </svg>
 
-  <!-- ============ BÌA ============ -->
+  <!-- ============ MỞ ĐẦU: phong bì niêm sáp ============ -->
   <div class="cover" id="cover">
+    <div class="cv-damask" aria-hidden="true"></div>
+    <div class="cv-glow" aria-hidden="true"></div>
+    <div class="cv-sparkles" id="cvSparkles" aria-hidden="true"></div>
     <div class="cover-hearts" id="coverHearts" aria-hidden="true"></div>
-    <div class="cover-card">
-      <svg class="cv-flower left"><use href="#bouquet"/></svg>
-      <svg class="cv-flower right"><use href="#bouquet"/></svg>
-      <div class="cv-seal"><svg><use href="#heart"/></svg></div>
+
+    <div class="cv-stage">
+      <p class="cv-kicker">Trân trọng kính mời</p>
       <h1 class="cv-names"><span>Đại Nghĩa</span><em>&amp;</em><span>Ngọc Ánh</span></h1>
-      <svg class="cv-flourish"><use href="#flourish"/></svg>
-      <p class="cv-date">14 tháng 12, 2026</p>
-      <p class="cv-invite">Thân Mời</p>
-      <button class="btn-wine" id="openBtn">Mở thiệp</button>
+      <p class="cv-date">14 · 12 · 2026</p>
+
+      <div class="cv-env" id="cvEnv">
+        <svg class="cv-bq l"><use href="#bouquet"/></svg>
+        <svg class="cv-bq r"><use href="#bouquet"/></svg>
+        <div class="cv-env-back"></div>
+        <div class="cv-card">
+          <svg class="cv-card-fl"><use href="#flourish"/></svg>
+          <p class="cv-card-k">Thiệp mời cưới</p>
+          <p class="cv-card-n">Đại Nghĩa<br/><em>&amp;</em><br/>Ngọc Ánh</p>
+        </div>
+        <div class="cv-env-front">
+          <svg class="cv-lat tl"><use href="#lattice"/></svg>
+          <svg class="cv-lat tr"><use href="#lattice"/></svg>
+          <svg class="cv-lat bl"><use href="#lattice"/></svg>
+          <svg class="cv-lat br"><use href="#lattice"/></svg>
+        </div>
+        <div class="cv-env-flap"></div>
+        <button class="cv-seal" id="openBtn" aria-label="Mở thiệp"><span>囍</span></button>
+      </div>
+      <p class="cv-hint">Chạm vào dấu niêm để mở thiệp</p>
     </div>
   </div>
 
   <div class="petals" id="petals" aria-hidden="true"></div>
 
   <main class="page" id="page">
-    <div class="sketch" aria-hidden="true"></div>
+    <div class="damask" aria-hidden="true"></div>
 
-    <!-- HERO: phong bì -->
+    <!-- HERO -->
     <section class="hero">
+      <div class="px fl-hero-l" data-px="0.10"><svg class="sway"><use href="#bouquet"/></svg></div>
+      <div class="px fl-hero-r" data-px="0.06"><svg class="sway-slow"><use href="#bouquet"/></svg></div>
       <p class="kicker reveal">Save the date</p>
       <div class="envelope-hero reveal zoom">
         <div class="eh-back"></div>
@@ -159,25 +200,31 @@
         </figure>
         <div class="eh-front"></div>
         <svg class="eh-flower"><use href="#bouquet"/></svg>
-        <div class="eh-seal"><svg><use href="#heart"/></svg></div>
+        <svg class="eh-flower r"><use href="#bouquet"/></svg>
+        <div class="eh-seal"><span>囍</span></div>
       </div>
       <h2 class="hero-names reveal"><span>Đại Nghĩa</span><em>&amp;</em><span>Ngọc Ánh</span></h2>
+      <p class="hero-date reveal">Thứ Hai · 14 tháng 12 · 2026</p>
     </section>
+
+    <svg class="garland reveal"><use href="#garland"/></svg>
 
     <!-- THÔNG TIN LỄ CƯỚI -->
     <section class="sec">
       <div class="wine-card reveal">
         <svg class="card-flower tr"><use href="#bouquet"/></svg>
+        <svg class="card-lat tl"><use href="#lattice"/></svg><svg class="card-lat tr2"><use href="#lattice"/></svg>
+        <svg class="card-lat bl"><use href="#lattice"/></svg><svg class="card-lat br"><use href="#lattice"/></svg>
         <h3 class="card-title">Thông tin lễ cưới</h3>
-        <div class="families">
-          <div class="fam">
+        <div class="families stagger">
+          <div class="fam reveal">
             <p class="fam-side">Nhà Trai</p>
             <p class="fam-label">Ông Bà</p>
             <p class="fam-name">Trần Như Bình</p>
             <p class="fam-name">Phạm Thị Tuyết Mai</p>
             <p class="fam-addr">Thôn Đào Lâm, Xã Đại Hoàng,<br/>Tỉnh Ninh Bình</p>
           </div>
-          <div class="fam">
+          <div class="fam reveal">
             <p class="fam-side">Nhà Gái</p>
             <p class="fam-label">Ông Bà</p>
             <p class="fam-name">Nguyễn Văn Tiến</p>
@@ -185,12 +232,12 @@
             <p class="fam-addr">Thôn Đào Lâm, Xã Đại Hoàng,<br/>Tỉnh Ninh Bình</p>
           </div>
         </div>
-        <p class="announce">Trân trọng báo tin<br/>Lễ thành hôn của con chúng tôi</p>
-        <p class="full-name">Trần Đại Nghĩa</p>
-        <p class="amp-big">&amp;</p>
-        <p class="full-name">Nguyễn Thị Ngọc Ánh</p>
+        <p class="announce reveal">Trân trọng báo tin<br/>Lễ thành hôn của con chúng tôi</p>
+        <p class="full-name reveal">Trần Đại Nghĩa</p>
+        <p class="amp-big reveal">&amp;</p>
+        <p class="full-name reveal">Nguyễn Thị Ngọc Ánh</p>
 
-        <div class="ceremony">
+        <div class="ceremony reveal">
           <svg class="cer-flourish"><use href="#flourish"/></svg>
           <p class="cer-title">Lễ Ăn Hỏi được cử hành tại</p>
           <p class="cer-place">Tư gia nhà gái</p>
@@ -198,7 +245,7 @@
           <div class="cer-date"><b>13</b><i></i><span>Tháng 12<br/>2026</span></div>
           <p class="cer-lunar">(Tức 05 tháng 11 năm Bính Ngọ)</p>
         </div>
-        <div class="ceremony">
+        <div class="ceremony reveal">
           <svg class="cer-flourish"><use href="#flourish"/></svg>
           <p class="cer-title">Lễ Thành Hôn được cử hành tại</p>
           <p class="cer-place">Tư gia nhà trai</p>
@@ -211,7 +258,9 @@
     </section>
 
     <!-- ALBUM -->
-    <section class="sec">
+    <section class="sec album-sec">
+      <div class="px fl-side-r" data-px="0.08"><svg class="sway-slow"><use href="#bouquet"/></svg></div>
+      <p class="script-title reveal">Our Moments</p>
       <h3 class="sec-title reveal">Album ảnh</h3>
       <div class="carousel reveal zoom" id="carousel">
         <div class="track" id="track"></div>
@@ -225,26 +274,28 @@
     <section class="sec">
       <div class="wine-card reveal">
         <svg class="card-flower tl"><use href="#bouquet"/></svg>
+        <svg class="card-lat tl"><use href="#lattice"/></svg><svg class="card-lat tr2"><use href="#lattice"/></svg>
+        <svg class="card-lat bl"><use href="#lattice"/></svg><svg class="card-lat br"><use href="#lattice"/></svg>
         <h3 class="card-title">Thông tin tiệc cưới</h3>
-        <p class="party-lead">Tiệc cưới sẽ diễn ra:</p>
-        <div class="cer-row"><span>Thứ Hai</span><i></i><span>11:00</span></div>
-        <div class="cer-date"><b>14</b><i></i><span>Tháng 12<br/>2026</span></div>
-        <p class="cer-lunar">(Tức 06 tháng 11 năm Bính Ngọ)</p>
-        <div class="party-times">
-          <div><span>Đón khách</span><b>10:30</b></div>
-          <div><span>Khai tiệc</span><b>11:00</b></div>
+        <p class="party-lead reveal">Tiệc cưới sẽ diễn ra:</p>
+        <div class="cer-row reveal"><span>Thứ Hai</span><i></i><span>11:00</span></div>
+        <div class="cer-date reveal"><b>14</b><i></i><span>Tháng 12<br/>2026</span></div>
+        <p class="cer-lunar reveal">(Tức 06 tháng 11 năm Bính Ngọ)</p>
+        <div class="party-times stagger">
+          <div class="reveal"><span>Đón khách</span><b>10:30</b></div>
+          <div class="reveal"><span>Khai tiệc</span><b>11:00</b></div>
         </div>
 
-        <h4 class="cd-title">Cùng đếm ngược</h4>
-        <div class="countdown" id="countdown">
-          <div><b data-cd="d">0</b><span>ngày</span></div>
-          <div><b data-cd="h">0</b><span>giờ</span></div>
-          <div><b data-cd="m">0</b><span>phút</span></div>
-          <div><b data-cd="s">0</b><span>giây</span></div>
+        <h4 class="cd-title reveal">Cùng đếm ngược</h4>
+        <div class="countdown stagger" id="countdown">
+          <div class="reveal"><b data-cd="d">0</b><span>ngày</span></div>
+          <div class="reveal"><b data-cd="h">0</b><span>giờ</span></div>
+          <div class="reveal"><b data-cd="m">0</b><span>phút</span></div>
+          <div class="reveal"><b data-cd="s">0</b><span>giây</span></div>
         </div>
         <p class="cd-note" id="cdNote"></p>
 
-        <div class="calendar">
+        <div class="calendar reveal">
           <p class="cal-head">Tháng 12 / 2026</p>
           <div class="cal-grid" id="calGrid"></div>
           <p class="cal-foot"><svg><use href="#heart"/></svg> 13 · Lễ ăn hỏi &nbsp; <svg><use href="#heart"/></svg> 14 · Lễ thành hôn</p>
@@ -256,6 +307,7 @@
 
     <!-- ĐỊA ĐIỂM -->
     <section class="sec">
+      <div class="px fl-side-l" data-px="0.08"><svg class="sway"><use href="#bouquet"/></svg></div>
       <h3 class="sec-title reveal">Tiệc cưới sẽ tổ chức tại</h3>
       <p class="venue-name reveal">Tư gia nhà trai</p>
       <p class="venue-addr reveal">Thôn Đào Lâm, Xã Đại Hoàng, Tỉnh Ninh Bình<br/><small>(gần Nhà văn hóa thôn Đào Lâm)</small></p>
@@ -266,41 +318,100 @@
       <a class="link-btn dark reveal" target="_blank" rel="noopener" href="https://maps.google.com/?cid=2446222089710879926"><svg><use href="#i-nav"/></svg>Chỉ đường</a>
     </section>
 
-    <!-- LỊCH TRÌNH -->
+    <svg class="garland reveal"><use href="#garland"/></svg>
+
+    <!-- LỊCH TRÌNH 2 NGÀY -->
     <section class="sec">
-      <div class="wine-card reveal">
+      <div class="wine-card schedule reveal">
         <svg class="card-flower tr"><use href="#bouquet"/></svg>
+        <svg class="card-lat tl"><use href="#lattice"/></svg><svg class="card-lat tr2"><use href="#lattice"/></svg>
+        <svg class="card-lat bl"><use href="#lattice"/></svg><svg class="card-lat br"><use href="#lattice"/></svg>
+        <p class="script-title light">Wedding Timeline</p>
         <h3 class="card-title">Lịch trình ngày cưới</h3>
-        <ul class="timeline">
-          <li class="reveal"><b>09:00</b><span>Lễ thành hôn</span></li>
-          <li class="reveal"><b>10:30</b><span>Đón khách</span></li>
-          <li class="reveal"><b>11:00</b><span>Khai tiệc</span></li>
-        </ul>
+
+        <div class="day reveal">
+          <div class="day-badge"><small>Ngày</small><b>13</b><span>Tháng 12</span></div>
+          <div class="day-info">
+            <p class="day-name">Chủ Nhật</p>
+            <p class="day-sub">Tức 05/11 năm Bính Ngọ · Tại tư gia nhà gái</p>
+          </div>
+          <ol class="day-list stagger">
+            <li class="reveal">
+              <span class="dl-time">14:30</span>
+              <span class="dl-ic"><svg><use href="#i-tray"/></svg></span>
+              <span class="dl-txt"><b>Lễ Ăn Hỏi</b><small>Nhà trai mang sính lễ sang nhà gái</small></span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="day-link" aria-hidden="true"><span></span><svg><use href="#heart"/></svg><span></span></div>
+
+        <div class="day reveal">
+          <div class="day-badge"><small>Ngày</small><b>14</b><span>Tháng 12</span></div>
+          <div class="day-info">
+            <p class="day-name">Thứ Hai</p>
+            <p class="day-sub">Tức 06/11 năm Bính Ngọ · Tại tư gia nhà trai</p>
+          </div>
+          <ol class="day-list stagger">
+            <li class="reveal">
+              <span class="dl-time">09:00</span>
+              <span class="dl-ic"><svg><use href="#i-rings2"/></svg></span>
+              <span class="dl-txt"><b>Lễ Thành Hôn</b><small>Rước dâu về nhà trai</small></span>
+            </li>
+            <li class="reveal">
+              <span class="dl-time">10:30</span>
+              <span class="dl-ic"><svg><use href="#i-welcome"/></svg></span>
+              <span class="dl-txt"><b>Đón khách</b><small>Gia đình hân hạnh đón tiếp</small></span>
+            </li>
+            <li class="reveal">
+              <span class="dl-time">11:00</span>
+              <span class="dl-ic"><svg><use href="#i-cheers"/></svg></span>
+              <span class="dl-txt"><b>Khai tiệc</b><small>Nâng ly chúc mừng hạnh phúc</small></span>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- HỘP MỪNG CƯỚI -->
-    <section class="sec">
+    <!-- HỘP MỪNG CƯỚI: phong bao chữ Hỷ -->
+    <section class="sec gift-sec">
+      <div class="px fl-side-r" data-px="0.06"><svg class="sway"><use href="#bouquet"/></svg></div>
+      <p class="script-title reveal">With Love</p>
       <h3 class="sec-title reveal">Hộp mừng cưới</h3>
-      <p class="gift-intro reveal">Sự hiện diện của bạn là món quà quý giá nhất.<br/>Nếu muốn gửi lời chúc phúc từ xa, xin mời chạm vào phong bì.</p>
-      <div class="envelopes">
-        <button class="envelope reveal" data-gift="groom" aria-label="Mở hộp mừng cưới chú rể">
-          <span class="env-body"></span><span class="env-flap"></span>
-          <span class="env-seal"><svg><use href="#heart"/></svg></span>
-          <span class="env-label"><small>Mừng cưới</small><b>Chú rể</b></span>
+      <p class="gift-intro reveal">Sự hiện diện của bạn là món quà quý giá nhất.<br/>Nếu muốn gửi lời chúc phúc từ xa, xin mời nhấn vào phong bao.</p>
+      <div class="packets">
+        <button class="packet big reveal" data-gift="groom" aria-label="Mở phong bao mừng cưới chú rể">
+          <span class="pk-body">
+            <span class="pk-frame"></span>
+            <svg class="pk-lat tl"><use href="#lattice"/></svg><svg class="pk-lat tr"><use href="#lattice"/></svg>
+            <svg class="pk-lat bl"><use href="#lattice"/></svg><svg class="pk-lat br"><use href="#lattice"/></svg>
+            <span class="pk-hy">囍</span>
+            <span class="pk-name">Chú rể</span>
+          </span>
+          <span class="pk-flap"><svg class="pk-lat fl"><use href="#lattice"/></svg><svg class="pk-lat fr"><use href="#lattice"/></svg></span>
+          <svg class="spark s1"><use href="#sparkle"/></svg>
         </button>
-        <button class="envelope reveal" data-gift="bride" aria-label="Mở hộp mừng cưới cô dâu">
-          <span class="env-body"></span><span class="env-flap"></span>
-          <span class="env-seal"><svg><use href="#heart"/></svg></span>
-          <span class="env-label"><small>Mừng cưới</small><b>Cô dâu</b></span>
+        <button class="packet small reveal" data-gift="bride" aria-label="Mở phong bao mừng cưới cô dâu">
+          <span class="pk-body">
+            <span class="pk-frame"></span>
+            <svg class="pk-lat tl"><use href="#lattice"/></svg><svg class="pk-lat tr"><use href="#lattice"/></svg>
+            <svg class="pk-lat bl"><use href="#lattice"/></svg><svg class="pk-lat br"><use href="#lattice"/></svg>
+            <span class="pk-hy">囍</span>
+            <span class="pk-name">Cô dâu</span>
+          </span>
+          <span class="pk-flap"><svg class="pk-lat fl"><use href="#lattice"/></svg><svg class="pk-lat fr"><use href="#lattice"/></svg></span>
+          <svg class="spark s2"><use href="#sparkle"/></svg><svg class="spark s3"><use href="#sparkle"/></svg>
         </button>
+        <div class="pk-shadow"></div>
       </div>
+      <p class="tap-hint reveal">Nhấn để mở</p>
     </section>
 
     <!-- SỔ LƯU BÚT -->
     <section class="sec">
       <form class="wish-card reveal" id="wishForm" autocomplete="on">
         <svg class="wish-flower"><use href="#bouquet"/></svg>
+        <svg class="wish-flower r"><use href="#bouquet"/></svg>
         <h3 class="wish-title">Sổ lưu bút</h3>
         <input type="text" id="wishName" placeholder="Nhập tên*" maxlength="60" required />
         <textarea id="wishMsg" rows="3" placeholder="Nhập lời chúc*" maxlength="500" required></textarea>
@@ -316,13 +427,17 @@
 
     <!-- CẢM ƠN -->
     <section class="sec thanks">
-      <figure class="thanks-photo reveal zoom">
-        <img src="https://lh3.googleusercontent.com/d/1LeiQCIVpaR-rj5b2kN8z3bnwWijsWC2c=w1200" alt="Đại Nghĩa &amp; Ngọc Ánh" loading="lazy" />
-      </figure>
+      <div class="thanks-wrap reveal zoom">
+        <svg class="th-flower l"><use href="#bouquet"/></svg>
+        <figure class="thanks-photo">
+          <img src="https://lh3.googleusercontent.com/d/10cWhaAhxL8kyRkSDslOaMedJUO_Rme-Z=w1200" alt="Đại Nghĩa &amp; Ngọc Ánh" loading="lazy" />
+        </figure>
+        <svg class="th-flower r"><use href="#bouquet"/></svg>
+      </div>
       <p class="thanks-text reveal">Sự hiện diện của quý khách là niềm vinh hạnh<br/>của gia đình chúng tôi!</p>
       <p class="thanks-script reveal">Thank you</p>
       <svg class="footer-flourish reveal"><use href="#flourish"/></svg>
-      <p class="footer-line reveal">Trăm năm hạnh phúc · Trọn đời bên nhau</p>
+      <p class="footer-line reveal">Trăm năm hạnh phúc<br/>Trọn đời bên nhau</p>
     </section>
   </main>
 
@@ -360,6 +475,7 @@
     <div class="modal-backdrop" data-close></div>
     <div class="gift-card">
       <button type="button" class="modal-x" data-close aria-label="Đóng">×</button>
+      <span class="gc-hy">囍</span>
       <p class="gift-eyebrow">Hộp mừng cưới</p>
       <h4 id="giftTitle">Chú rể</h4>
       <div class="gift-qr-frame"><img id="giftQr" alt="Mã QR chuyển khoản" /></div>

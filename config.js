@@ -5,7 +5,7 @@ window.WEDDING_CONFIG = {
   // Đếm ngược tới hết ngày 13/12/2026 (giờ Việt Nam)
   countdownTo: "2026-12-14T00:00:00+07:00",
 
-  music: ["https://cdn.ewedding.pro/defaults/sounds/i_do.mp3"],
+  music: ["https://thiepdep.online/mau-thiep/music/the-gioi-cua-anh.mp3"],  // bài "Thế giới của anh" (nhạc của mẫu thiepdep)
 
   gifts: {
     groom: { title: "Chú rể Đại Nghĩa", bank: "MB Bank", bankCode: "MB", account: "0915342677", holder: "TRAN DAI NGHIA" },

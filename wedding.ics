@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DaiNghia-NgocAnh//Wedding//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Đám cưới Đại Nghĩa & Ngọc Ánh
+BEGIN:VEVENT
+UID:an-hoi@dainghia-ngocanh
+DTSTAMP:20261201T000000Z
+DTSTART:20261213T073000Z
+DTEND:20261213T093000Z
+SUMMARY:Lễ Ăn Hỏi Đại Nghĩa & Ngọc Ánh
+LOCATION:Tư gia nhà gái\, Thôn Đào Lâm\, Xã Đại Hoàng\, Tỉnh Ninh Bình
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lễ Ăn Hỏi Đại Nghĩa & Ngọc Ánh
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:thanh-hon@dainghia-ngocanh
+DTSTAMP:20261201T000000Z
+DTSTART:20261214T020000Z
+DTEND:20261214T033000Z
+SUMMARY:Lễ Thành Hôn Đại Nghĩa & Ngọc Ánh
+LOCATION:Tư gia nhà trai\, Thôn Đào Lâm\, Xã Đại Hoàng\, Tỉnh Ninh Bình
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Lễ Thành Hôn Đại Nghĩa & Ngọc Ánh
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tiec-nha-trai@dainghia-ngocanh
+DTSTAMP:20261201T000000Z
+DTSTART:20261214T033000Z
+DTEND:20261214T070000Z
+SUMMARY:Tiệc cưới nhà trai — Đại Nghĩa & Ngọc Ánh
+LOCATION:Tư gia nhà trai\, Thôn Đào Lâm\, Xã Đại Hoàng\, Tỉnh Ninh Bình
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Tiệc cưới nhà trai — Đại Nghĩa & Ngọc Ánh
+END:VALARM
+END:VEVENT
+END:VCALENDAR

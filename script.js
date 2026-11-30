@@ -158,10 +158,8 @@
     const img = document.createElement("img");
     img.alt = "Ảnh cưới " + (i + 1);
     img.loading = i < 2 ? "eager" : "lazy";
-    img.dataset.cdn = "https://lh3.googleusercontent.com/d/" + id + "=w1400";
-    img.onerror = function () { window.fb(this); };
     img.onload = function () { if (kind) s.style.backgroundImage = "url('" + this.currentSrc + "')"; };
-    img.src = "assets/images/" + file;
+    img.src = "https://lh3.googleusercontent.com/d/" + id + "=w1400";
     s.appendChild(img);
     track.appendChild(s);
   });
